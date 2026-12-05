@@ -3,7 +3,6 @@ import userModel from "@/models/user";
 import bycrypt from "bcryptjs";
 
 import { sendVerificaationMail } from "@/helpers/sendVerificationEmail";
-import { success } from "zod";
 
 export async function POST(req: Request) {
     await dbConnect();
@@ -57,24 +56,21 @@ export async function POST(req: Request) {
                 isAcceptingMessages: true,
                 messages: []
             })
-
             await newUser.save()
-
-            // Send verification email
-            const emailResponse = await sendVerificaationMail(email, username, otp)
-            if(!emailResponse.success){
-                return Response.json({
-                    success: false,
-                    message: emailResponse.message
-                }, {status: 500})
-            }
-
-            return Response.json({
-                success: true,
-                message: "User registered successfully. Please verify your email."
-            }, {status: 201})
-
         }
+        // Send verification email
+        const emailResponse = await sendVerificaationMail(email, username, otp)
+        if(!emailResponse.success){
+            return Response.json({
+                success: false,
+                message: emailResponse.message
+            }, {status: 500})
+        }
+
+        return Response.json({
+            success: true,
+            message: "User registered successfully. Please verify your email."
+        }, {status: 201})
 
     } catch (error) {
         console.error("Error in registering user", error);
