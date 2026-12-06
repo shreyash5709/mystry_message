@@ -1,5 +1,5 @@
 import {z} from "zod";
 
-export const veryfySchema = z.object({
-    code: z.string().length(6, 'validation code mudt be 6 digit')
+export const verifySchema = z.object({
+    code: z.string().length(6, 'Validation code must be 6 digit')
 })
