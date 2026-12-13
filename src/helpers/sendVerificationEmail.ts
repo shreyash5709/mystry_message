@@ -10,14 +10,14 @@ export async function sendVerificaationMail(
 ): Promise<ApiResponse> {
     try {
         await resend.emails.send({
-            from: 'you@example.com',
-            to: 'user@gmail.com',
-            subject: 'hello world',
+            from: 'onboarding@resend.dev',
+            to: email,
+            subject: 'Mystry Message | Verification Code',
             react: VerificationEmail({
                 username, otp: verifycode
             })
         });
-        return{success: true, message: "Verification emailn send successfully"}
+        return{success: true, message: "Verification email send successfully"}
     } catch (emailError) {
         console.error("Error on sending verification email", emailError)
         return{success: false, message: "Failed to send verification email"}
