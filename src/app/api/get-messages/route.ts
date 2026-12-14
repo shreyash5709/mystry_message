@@ -59,11 +59,11 @@ export async function GET(req: Request){
             {status: 200}
         )
     } catch (error) {
-        console.log("Error in getting user messages!")
+        console.log("An unexpected error occured: ", error)
         return Response.json(
             {
                 status: false,
-                message: "Error in getting user messages!"
+                message: "User not Authenticated!"
             },
             {status: 500}
         )
